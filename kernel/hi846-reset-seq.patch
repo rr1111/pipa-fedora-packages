@@ -1,0 +1,24 @@
+diff --git a/drivers/media/i2c/hi846.c b/drivers/media/i2c/hi846.c
+index 0f78b2e6e..54c21c876 100644
+--- a/drivers/media/i2c/hi846.c
++++ b/drivers/media/i2c/hi846.c
+@@ -1647,8 +1647,8 @@ static int hi846_power_on(struct hi846 *hi846)
+ 	if (hi846->shutdown_gpio)
+ 		gpiod_set_value_cansleep(hi846->shutdown_gpio, 0);
+ 
+-	/* 30us = 2400 cycles at 80Mhz */
+-	usleep_range(30, 60);
++	/* Hold reset briefly after supplies and MCLK stabilize */
++	usleep_range(1000, 1500);
+ 	if (hi846->rst_gpio)
+ 		gpiod_set_value_cansleep(hi846->rst_gpio, 0);
+ 	usleep_range(5000, 6000);
+@@ -2016,7 +2016,7 @@ static int hi846_parse_dt(struct hi846 *hi846, struct device *dev)
+ 
+ 	v4l2_fwnode_endpoint_free(&bus_cfg);
+ 
+-	hi846->rst_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
++	hi846->rst_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(hi846->rst_gpio)) {
+ 		dev_err(dev, "failed to get reset gpio: %pe\n",
+ 			hi846->rst_gpio);

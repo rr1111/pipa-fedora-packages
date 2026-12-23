@@ -1,0 +1,14 @@
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts
+index 78e53f5fe..3958ca045 100644
+--- a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts
++++ b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts
+@@ -1270,7 +1270,8 @@ PDO_FIXED_USB_COMM |
+ 				       PDO_FIXED_DUAL_ROLE |
+ 				       PDO_FIXED_USB_COMM |
+ 				       PDO_FIXED_DATA_SWAP)
+-				       PDO_VAR(5000, 9000, 5000)>;
++				       PDO_VAR(5000, 9000, 3000)
++				       PDO_PPS_APDO(9500, 9500, 3000)>;
+ 
+ 		altmodes {
+ 			displayport {
